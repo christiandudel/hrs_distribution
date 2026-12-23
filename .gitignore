@@ -49,7 +49,5 @@ po/*~
 # RStudio Connect folder
 rsconnect/
 
-# compiled code 
-src/*.o
-src/*.so
-src/*.dll
+# Input data
+/Data
