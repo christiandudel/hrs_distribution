@@ -16,12 +16,7 @@
 
   # Select key variables 
   hrs <- hrs |> select(id,age,gender,state,race,wave,education)
-  
-  # Add dummies for threshold age 
-  hrs$dum65<-ifelse(hrs$age==65,1,0)
-  hrs$dum66<-ifelse(hrs$age==66,1,0)
-  hrs$dum67<-ifelse(hrs$age>=67,1,0)
-  
+
   # For cohort
   hrs <- hrs |> mutate(year=NA,
                        year=ifelse(wave==11,2012,year),
@@ -103,7 +98,6 @@
   
   # Controls (at the moment without education)
   convar <- c("time","time2",
-              "dum65","dum66","dum67",
               "steplength")
   
   # Basic models without education and race/ethnicity
@@ -124,9 +118,6 @@
   # Timescale, steplength
   reused <- list(time=timescale,
                  time2=timescale^2,
-                 dum65=ifelse(timescale==65,1,0),
-                 dum66=ifelse(timescale==66,1,0),
-                 dum67=ifelse(timescale>=67,1,0),
                  steplength=2)
   
 
